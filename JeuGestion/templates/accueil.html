@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Jeu de gestion</title>
+</head>
+
+<body>
+
+    <h1>Jeu de gestion spatiale</h1>
+
+    <p>
+        <a href="{{ url_for('ajouter') }}">Créer un joueur</a>
+    </p>
+
+    <hr>
+
+    {% if joueurs %}
+
+        {% for joueur in joueurs %}
+
+            <h2>{{ joueur.nom }}</h2>
+
+            <p>
+                Ressources : {{ joueur.argent }} RS
+            </p>
+
+            <p>
+                Population : {{ joueur.population }} habitants
+            </p>
+
+            <p>
+                <a href="{{ url_for('joueur', joueur_id=joueur.id) }}">
+                    Gérer la colonie
+                </a>
+            </p>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>Aucun joueur créé.</p>
+
+    {% endif %}
+
+</body>
+
+</html>
